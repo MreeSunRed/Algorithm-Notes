@@ -2454,6 +2454,49 @@ def test_num_squares_max_constraint():
     assert Solution().numSquares(10000) == 1
 
 
+# ------------------------------------------------------------ 54. 路径总和 III
+
+def test_path_sum_iii_classic():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    root = make_tree([10, 5, -3, 3, 2, None, 11, 3, -2, None, 1])
+    assert Solution().pathSum(root, 8) == 3
+
+
+def test_path_sum_iii_second_example():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    root = make_tree([5, 4, 8, 11, None, 13, 4, 7, 2,
+                      None, None, 5, 1])
+    assert Solution().pathSum(root, 22) == 3
+
+
+def test_path_sum_iii_empty():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    assert Solution().pathSum(None, 0) == 0
+
+
+def test_path_sum_iii_single():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    assert Solution().pathSum(make_tree([1]), 1) == 1
+    assert Solution().pathSum(make_tree([1]), 0) == 0
+
+
+def test_path_sum_iii_negative_and_zero():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    root = make_tree([1, -1, 0])
+    assert Solution().pathSum(root, 0) == 2
+
+
+def test_path_sum_iii_repeated_zero():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    root = make_tree([0, 1, 1])
+    assert Solution().pathSum(root, 1) == 4
+
+
+def test_path_sum_iii_negative_target():
+    Solution = _load("path_sum_iii", "路径总和 III.py").Solution
+    assert Solution().pathSum(make_tree([-3]), -3) == 1
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
