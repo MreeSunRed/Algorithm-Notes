@@ -62,6 +62,7 @@
 | 52 | [合并 K 个升序链表](https://leetcode.cn/problems/merge-k-sorted-lists/) | 困难 | 链表 · 分治 / 堆 | [📝](notes/52-合并 K 个升序链表.md) | [🐍](solutions/合并 K 个升序链表.py) |
 | 53 | [完全平方数](https://leetcode.cn/problems/perfect-squares/) | 中等 | 动态规划 · 完全背包 | [📝](notes/53-完全平方数.md) | [🐍](solutions/完全平方数.py) |
 | 54 | [路径总和 III](https://leetcode.cn/problems/path-sum-iii/) | 中等 | 树 · 前缀和 / DFS | [📝](notes/54-路径总和%20III.md) | [🐍](solutions/路径总和%20III.py) |
+| 55 | [零钱兑换](https://leetcode.cn/problems/coin-change/) | 中等 | 动态规划 · 完全背包 | [📝](notes/55-零钱兑换.md) | [🐍](solutions/零钱兑换.py) |
 
 ## 目录结构
 
@@ -122,7 +123,8 @@ Algorithm-Notes/
 │   ├── 51-接雨水.md
 │   ├── 52-合并 K 个升序链表.md
 │   ├── 53-完全平方数.md
-│   └── 54-路径总和 III.md
+│   ├── 54-路径总和 III.md
+│   └── 55-零钱兑换.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -177,7 +179,8 @@ Algorithm-Notes/
 │   ├── 接雨水.py
 │   ├── 合并 K 个升序链表.py
 │   ├── 完全平方数.py
-│   └── 路径总和 III.py
+│   ├── 路径总和 III.py
+│   └── 零钱兑换.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

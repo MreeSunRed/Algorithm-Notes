@@ -2497,6 +2497,59 @@ def test_path_sum_iii_negative_target():
     assert Solution().pathSum(make_tree([-3]), -3) == 1
 
 
+# ---------------------------------------------------------------- 55. 零钱兑换
+
+def test_coin_change_classic():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([1, 2, 5], 11) == 3
+
+
+def test_coin_change_unreachable():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([2], 3) == -1
+
+
+def test_coin_change_zero_amount():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([1], 0) == 0
+
+
+def test_coin_change_single_coin():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([1], 1) == 1
+    assert Solution().coinChange([5], 5) == 1
+
+
+def test_coin_change_coins_too_large():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([2, 5], 3) == -1
+
+
+def test_coin_change_repeated_coin():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([2, 5], 4) == 2
+
+
+def test_coin_change_greedy_counterexample():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([1, 3, 4], 6) == 2
+
+
+def test_coin_change_large_example():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([186, 419, 83, 408], 6249) == 20
+
+
+def test_coin_change_max_constraint():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([1], 10000) == 10000
+
+
+def test_coin_change_empty_coins():
+    Solution = _load("coin_change", "零钱兑换.py").Solution
+    assert Solution().coinChange([], 5) == -1
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
