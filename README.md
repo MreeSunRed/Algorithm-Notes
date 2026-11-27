@@ -63,6 +63,7 @@
 | 53 | [完全平方数](https://leetcode.cn/problems/perfect-squares/) | 中等 | 动态规划 · 完全背包 | [📝](notes/53-完全平方数.md) | [🐍](solutions/完全平方数.py) |
 | 54 | [路径总和 III](https://leetcode.cn/problems/path-sum-iii/) | 中等 | 树 · 前缀和 / DFS | [📝](notes/54-路径总和%20III.md) | [🐍](solutions/路径总和%20III.py) |
 | 55 | [零钱兑换](https://leetcode.cn/problems/coin-change/) | 中等 | 动态规划 · 完全背包 | [📝](notes/55-零钱兑换.md) | [🐍](solutions/零钱兑换.py) |
+| 56 | [二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/) | 中等 | 树 · 后序 DFS / 递归 | [📝](notes/56-二叉树的最近公共祖先.md) | [🐍](solutions/二叉树的最近公共祖先.py) |
 
 ## 目录结构
 
@@ -124,7 +125,8 @@ Algorithm-Notes/
 │   ├── 52-合并 K 个升序链表.md
 │   ├── 53-完全平方数.md
 │   ├── 54-路径总和 III.md
-│   └── 55-零钱兑换.md
+│   ├── 55-零钱兑换.md
+│   └── 56-二叉树的最近公共祖先.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -180,7 +182,8 @@ Algorithm-Notes/
 │   ├── 合并 K 个升序链表.py
 │   ├── 完全平方数.py
 │   ├── 路径总和 III.py
-│   └── 零钱兑换.py
+│   ├── 零钱兑换.py
+│   └── 二叉树的最近公共祖先.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

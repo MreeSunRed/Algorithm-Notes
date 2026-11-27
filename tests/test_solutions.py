@@ -157,6 +157,15 @@ def preorder_values(root):
     return [root.val] + preorder_values(root.left) + preorder_values(root.right)
 
 
+def tree_find(root, value):
+    """按值查找二叉树中的节点（测试用例保证节点值唯一）。"""
+    if root is None:
+        return None
+    if root.val == value:
+        return root
+    return tree_find(root.left, value) or tree_find(root.right, value)
+
+
 def flattened_values(root):
     """按 right 指针读取展开后的链表，同时校验每个节点的 left 为空。"""
     values = []
@@ -2548,6 +2557,78 @@ def test_coin_change_max_constraint():
 def test_coin_change_empty_coins():
     Solution = _load("coin_change", "零钱兑换.py").Solution
     assert Solution().coinChange([], 5) == -1
+
+
+# ------------------------------------------------ 56. 二叉树的最近公共祖先
+
+def test_lca_classic():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 5), tree_find(root, 1)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 3
+
+
+def test_lca_ancestor():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 5), tree_find(root, 4)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 5
+
+
+def test_lca_two_nodes():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([1, 2])
+    p, q = tree_find(root, 1), tree_find(root, 2)
+    assert Solution().lowestCommonAncestor(root, p, q) is root
+
+
+def test_lca_siblings():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([1, 2, 3])
+    p, q = tree_find(root, 2), tree_find(root, 3)
+    assert Solution().lowestCommonAncestor(root, p, q) is root
+
+
+def test_lca_same_left_subtree():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 6), tree_find(root, 4)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 5
+
+
+def test_lca_same_right_subtree():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 0), tree_find(root, 8)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 1
+
+
+def test_lca_under_inner_node():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 7), tree_find(root, 4)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 2
+
+
+def test_lca_cross_branches():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([3, 5, 1, 6, 2, 0, 8, None, None, 7, 4])
+    p, q = tree_find(root, 6), tree_find(root, 8)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 3
+
+
+def test_lca_left_chain():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([1, 2, None, 3])
+    p, q = tree_find(root, 2), tree_find(root, 3)
+    assert Solution().lowestCommonAncestor(root, p, q).val == 2
+
+
+def test_lca_right_chain():
+    Solution = _load("lca", "二叉树的最近公共祖先.py").Solution
+    root = make_tree([1, None, 2, None, 3])
+    p, q = tree_find(root, 1), tree_find(root, 3)
+    assert Solution().lowestCommonAncestor(root, p, q) is root
 
 
 # ------------------------------------------------------------------ 运行入口
