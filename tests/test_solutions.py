@@ -2631,6 +2631,58 @@ def test_lca_right_chain():
     assert Solution().lowestCommonAncestor(root, p, q) is root
 
 
+# ------------------------------------------------------------ 57. 最小覆盖子串
+
+def test_min_window_classic():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("ADOBECODEBANC", "ABC") == "BANC"
+
+
+def test_min_window_single_char():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("a", "a") == "a"
+
+
+def test_min_window_not_enough_chars():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("a", "aa") == ""
+
+
+def test_min_window_single_substring():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("ab", "b") == "b"
+
+
+def test_min_window_duplicate_chars():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("aa", "aa") == "aa"
+
+
+def test_min_window_order_does_not_matter():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("abc", "cba") == "abc"
+
+
+def test_min_window_t_longer_than_s():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("ab", "abc") == ""
+
+
+def test_min_window_shrink_left():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("bba", "ab") == "ba"
+
+
+def test_min_window_repeated_chars():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("aaabbbccc", "abc") == "abbbc"
+
+
+def test_min_window_long_case():
+    Solution = _load("min_window", "最小覆盖子串.py").Solution
+    assert Solution().minWindow("cabwefgewcwaefgcf", "cae") == "cwae"
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
