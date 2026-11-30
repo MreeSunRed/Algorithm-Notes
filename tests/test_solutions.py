@@ -2683,6 +2683,72 @@ def test_min_window_long_case():
     assert Solution().minWindow("cabwefgewcwaefgcf", "cae") == "cwae"
 
 
+# ---------------------------------------------------------------- 58. LRU 缓存
+
+def test_lru_cache_leetcode_example():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(2)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    assert cache.get(1) == 1
+    cache.put(3, 3)
+    assert cache.get(2) == -1
+    cache.put(4, 4)
+    assert cache.get(1) == -1
+    assert cache.get(3) == 3
+    assert cache.get(4) == 4
+
+
+def test_lru_cache_capacity_one():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(1)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    assert cache.get(1) == -1
+    assert cache.get(2) == 2
+
+
+def test_lru_cache_update_existing():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(2)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    cache.put(1, 10)
+    assert cache.get(1) == 10
+    cache.put(3, 3)
+    assert cache.get(2) == -1
+    assert cache.get(1) == 10
+
+
+def test_lru_cache_get_refreshes_recency():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(2)
+    cache.put(1, 1)
+    cache.put(2, 2)
+    assert cache.get(1) == 1       # 1 变成最近使用
+    cache.put(3, 3)                # 应淘汰 2
+    assert cache.get(1) == 1
+    assert cache.get(2) == -1
+
+
+def test_lru_cache_missing_key():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(2)
+    assert cache.get(99) == -1
+
+
+def test_lru_cache_repeated_put_same_key():
+    LRUCache = _load("lru_cache", "LRU 缓存.py").LRUCache
+    cache = LRUCache(2)
+    cache.put(1, 1)
+    cache.put(1, 2)
+    cache.put(2, 2)
+    assert cache.get(1) == 2
+    assert cache.get(2) == 2
+    cache.put(3, 3)
+    assert cache.get(1) == -1
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
