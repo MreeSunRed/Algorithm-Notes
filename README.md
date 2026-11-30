@@ -66,6 +66,7 @@
 | 56 | [二叉树的最近公共祖先](https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/) | 中等 | 树 · 后序 DFS / 递归 | [📝](notes/56-二叉树的最近公共祖先.md) | [🐍](solutions/二叉树的最近公共祖先.py) |
 | 57 | [最小覆盖子串](https://leetcode.cn/problems/minimum-window-substring/) | 困难 | 字符串 · 滑动窗口 / 哈希表 | [📝](notes/57-最小覆盖子串.md) | [🐍](solutions/最小覆盖子串.py) |
 | 58 | [LRU 缓存](https://leetcode.cn/problems/lru-cache/) | 中等 | 设计 · 哈希表 / 双向链表 | [📝](notes/58-LRU%20缓存.md) | [🐍](solutions/LRU%20缓存.py) |
+| 59 | [全排列](https://leetcode.cn/problems/permutations/) | 中等 | 数组 · 回溯 / 哈希集合 | [📝](notes/59-全排列.md) | [🐍](solutions/全排列.py) |
 
 ## 目录结构
 
@@ -130,7 +131,8 @@ Algorithm-Notes/
 │   ├── 55-零钱兑换.md
 │   ├── 56-二叉树的最近公共祖先.md
 │   ├── 57-最小覆盖子串.md
-│   └── 58-LRU 缓存.md
+│   ├── 58-LRU 缓存.md
+│   └── 59-全排列.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -189,7 +191,8 @@ Algorithm-Notes/
 │   ├── 零钱兑换.py
 │   ├── 二叉树的最近公共祖先.py
 │   ├── 最小覆盖子串.py
-│   └── LRU 缓存.py
+│   ├── LRU 缓存.py
+│   └── 全排列.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

@@ -2749,6 +2749,54 @@ def test_lru_cache_repeated_put_same_key():
     assert cache.get(1) == -1
 
 
+# ------------------------------------------------------------------ 59. 全排列
+
+def test_permute_classic():
+    Solution = _load("permutations", "全排列.py").Solution
+    result = Solution().permute([1, 2, 3])
+    expected = [
+        [1, 2, 3], [1, 3, 2],
+        [2, 1, 3], [2, 3, 1],
+        [3, 1, 2], [3, 2, 1],
+    ]
+    assert sorted(result) == sorted(expected)
+
+
+def test_permute_two_elements():
+    Solution = _load("permutations", "全排列.py").Solution
+    assert sorted(Solution().permute([0, 1])) == [[0, 1], [1, 0]]
+
+
+def test_permute_single():
+    Solution = _load("permutations", "全排列.py").Solution
+    assert Solution().permute([1]) == [[1]]
+
+
+def test_permute_empty():
+    Solution = _load("permutations", "全排列.py").Solution
+    assert Solution().permute([]) == [[]]
+
+
+def test_permute_with_negative():
+    Solution = _load("permutations", "全排列.py").Solution
+    result = Solution().permute([-1, 0, 1])
+    assert len(result) == 6
+    assert len({tuple(p) for p in result}) == 6
+    assert all(sorted(p) == [-1, 0, 1] for p in result)
+
+
+def test_permute_four_and_no_mutation():
+    """4! = 24 个互异排列，且不修改原输入数组，结果间不共享列表引用。"""
+    Solution = _load("permutations", "全排列.py").Solution
+    nums = [1, 2, 3, 4]
+    result = Solution().permute(nums)
+    assert nums == [1, 2, 3, 4]
+    assert len(result) == 24
+    assert len({tuple(p) for p in result}) == 24
+    assert all(sorted(p) == [1, 2, 3, 4] for p in result)
+    assert len({id(p) for p in result}) == 24
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
