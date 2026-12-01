@@ -2797,6 +2797,50 @@ def test_permute_four_and_no_mutation():
     assert len({id(p) for p in result}) == 24
 
 
+# ---------------------------------------------------------------- 60. 跳跃游戏
+
+def test_can_jump_classic_true():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([2, 3, 1, 1, 4]) is True
+
+
+def test_can_jump_classic_false():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([3, 2, 1, 0, 4]) is False
+
+
+def test_can_jump_single_zero():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([0]) is True
+
+
+def test_can_jump_single_positive():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([5]) is True
+
+
+def test_can_jump_stuck_at_start():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([0, 1]) is False
+    assert Solution().canJump([0, 2, 3]) is False
+
+
+def test_can_jump_skip_over_zero():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([2, 0, 0]) is True
+    assert Solution().canJump([2, 5, 0, 0]) is True
+
+
+def test_can_jump_all_ones():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([1, 1, 1, 1, 1]) is True
+
+
+def test_can_jump_large_first_step():
+    Solution = _load("jump_game", "跳跃游戏.py").Solution
+    assert Solution().canJump([10, 0, 0, 0, 0]) is True
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
