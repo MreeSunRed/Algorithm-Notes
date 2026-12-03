@@ -2841,6 +2841,52 @@ def test_can_jump_large_first_step():
     assert Solution().canJump([10, 0, 0, 0, 0]) is True
 
 
+# -------------------------------------------------------- 61. 二叉树中的最大路径和
+
+def test_max_path_sum_classic_one():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([1, 2, 3])) == 6
+
+
+def test_max_path_sum_classic_two():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    root = make_tree([-10, 9, 20, None, None, 15, 7])
+    assert Solution().maxPathSum(root) == 42
+
+
+def test_max_path_sum_single_node():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([5])) == 5
+    assert Solution().maxPathSum(make_tree([-3])) == -3
+
+
+def test_max_path_sum_all_negative():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([-10, -20, -30, -5])) == -5
+
+
+def test_max_path_sum_drop_negative_branch():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([2, -1])) == 2
+    assert Solution().maxPathSum(make_tree([1, -2, 3])) == 4
+
+
+def test_max_path_sum_negative_bridge():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([-1, 5, 4])) == 8
+
+
+def test_max_path_sum_cross_subtrees():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    root = make_tree([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1])
+    assert Solution().maxPathSum(root) == 48
+
+
+def test_max_path_sum_chain():
+    Solution = _load("max_path_sum", "二叉树中的最大路径和.py").Solution
+    assert Solution().maxPathSum(make_tree([1, 2, None, 3, None, 4])) == 10
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
