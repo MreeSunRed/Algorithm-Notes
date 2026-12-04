@@ -69,6 +69,7 @@
 | 59 | [全排列](https://leetcode.cn/problems/permutations/) | 中等 | 数组 · 回溯 / 哈希集合 | [📝](notes/59-全排列.md) | [🐍](solutions/全排列.py) |
 | 60 | [跳跃游戏](https://leetcode.cn/problems/jump-game/) | 中等 | 数组 · 动态规划 / 贪心 | [📝](notes/60-跳跃游戏.md) | [🐍](solutions/跳跃游戏.py) |
 | 61 | [二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) | 困难 | 树 · 后序 DFS / 树形 DP | [📝](notes/61-二叉树中的最大路径和.md) | [🐍](solutions/二叉树中的最大路径和.py) |
+| 62 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | 数组 · 回溯 / 位运算 | [📝](notes/62-子集.md) | [🐍](solutions/子集.py) |
 
 ## 目录结构
 
@@ -136,7 +137,8 @@ Algorithm-Notes/
 │   ├── 58-LRU 缓存.md
 │   ├── 59-全排列.md
 │   ├── 60-跳跃游戏.md
-│   └── 61-二叉树中的最大路径和.md
+│   ├── 61-二叉树中的最大路径和.md
+│   └── 62-子集.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -198,7 +200,8 @@ Algorithm-Notes/
 │   ├── LRU 缓存.py
 │   ├── 全排列.py
 │   ├── 跳跃游戏.py
-│   └── 二叉树中的最大路径和.py
+│   ├── 二叉树中的最大路径和.py
+│   └── 子集.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

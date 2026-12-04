@@ -2887,6 +2887,59 @@ def test_max_path_sum_chain():
     assert Solution().maxPathSum(make_tree([1, 2, None, 3, None, 4])) == 10
 
 
+# -------------------------------------------------------------------- 62. 子集
+
+def _normalize_subsets(subsets):
+    return sorted(sorted(s) for s in subsets)
+
+
+def test_subsets_classic():
+    Solution = _load("subsets", "子集.py").Solution
+    result = Solution().subsets([1, 2, 3])
+    expected = [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
+    assert _normalize_subsets(result) == _normalize_subsets(expected)
+
+
+def test_subsets_single():
+    Solution = _load("subsets", "子集.py").Solution
+    assert _normalize_subsets(Solution().subsets([0])) == [[], [0]]
+
+
+def test_subsets_empty():
+    Solution = _load("subsets", "子集.py").Solution
+    assert Solution().subsets([]) == [[]]
+
+
+def test_subsets_two_elements():
+    Solution = _load("subsets", "子集.py").Solution
+    assert _normalize_subsets(Solution().subsets([1, 2])) == [
+        [], [1], [1, 2], [2]
+    ]
+
+
+def test_subsets_with_negative():
+    Solution = _load("subsets", "子集.py").Solution
+    result = Solution().subsets([-1, 0, 2])
+    assert len(result) == 8
+    assert len({tuple(sorted(s)) for s in result}) == 8
+    assert all(set(s).issubset({-1, 0, 2}) for s in result)
+
+
+def test_subsets_four_elements():
+    Solution = _load("subsets", "子集.py").Solution
+    result = Solution().subsets([1, 2, 3, 4])
+    assert len(result) == 16
+    assert len({tuple(sorted(s)) for s in result}) == 16
+
+
+def test_subsets_no_mutation_and_distinct_refs():
+    Solution = _load("subsets", "子集.py").Solution
+    nums = [1, 2, 3]
+    result = Solution().subsets(nums)
+    assert nums == [1, 2, 3]
+    assert len({id(s) for s in result}) == 8
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
