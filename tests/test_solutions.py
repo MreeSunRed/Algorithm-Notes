@@ -2940,6 +2940,48 @@ def test_subsets_no_mutation_and_distinct_refs():
     assert len({id(s) for s in result}) == 8
 
 
+# ------------------------------------------------------------ 63. 最长递增子序列
+
+def test_lis_classic_one():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18]) == 4
+
+
+def test_lis_classic_two():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([0, 1, 0, 3, 2, 3]) == 4
+
+
+def test_lis_all_equal():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([7, 7, 7, 7, 7, 7, 7]) == 1
+
+
+def test_lis_single():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([42]) == 1
+
+
+def test_lis_strictly_increasing():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([1, 2, 3, 4, 5]) == 5
+
+
+def test_lis_strictly_decreasing():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([5, 4, 3, 2, 1]) == 1
+
+
+def test_lis_greedy_append_trap():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([1, 10, 2, 3, 4]) == 4
+
+
+def test_lis_with_negatives():
+    Solution = _load("lis", "最长递增子序列.py").Solution
+    assert Solution().lengthOfLIS([-5, -2, -3, 0, -1, 4]) == 4
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
