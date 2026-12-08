@@ -71,6 +71,7 @@
 | 61 | [二叉树中的最大路径和](https://leetcode.cn/problems/binary-tree-maximum-path-sum/) | 困难 | 树 · 后序 DFS / 树形 DP | [📝](notes/61-二叉树中的最大路径和.md) | [🐍](solutions/二叉树中的最大路径和.py) |
 | 62 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | 数组 · 回溯 / 位运算 | [📝](notes/62-子集.md) | [🐍](solutions/子集.py) |
 | 63 | [最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) | 中等 | 动态规划 · LIS / 二分查找 | [📝](notes/63-最长递增子序列.md) | [🐍](solutions/最长递增子序列.py) |
+| 64 | [电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/) | 中等 | 字符串 · 哈希表 / 回溯 | [📝](notes/64-电话号码的字母组合.md) | [🐍](solutions/电话号码的字母组合.py) |
 
 ## 目录结构
 
@@ -140,7 +141,8 @@ Algorithm-Notes/
 │   ├── 60-跳跃游戏.md
 │   ├── 61-二叉树中的最大路径和.md
 │   ├── 62-子集.md
-│   └── 63-最长递增子序列.md
+│   ├── 63-最长递增子序列.md
+│   └── 64-电话号码的字母组合.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -204,7 +206,8 @@ Algorithm-Notes/
 │   ├── 跳跃游戏.py
 │   ├── 二叉树中的最大路径和.py
 │   ├── 子集.py
-│   └── 最长递增子序列.py
+│   ├── 最长递增子序列.py
+│   └── 电话号码的字母组合.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

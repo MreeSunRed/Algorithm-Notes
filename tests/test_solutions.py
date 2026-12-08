@@ -2982,6 +2982,58 @@ def test_lis_with_negatives():
     assert Solution().lengthOfLIS([-5, -2, -3, 0, -1, 4]) == 4
 
 
+# -------------------------------------------------------- 64. 电话号码的字母组合
+
+def test_letter_combinations_classic():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    result = Solution().letterCombinations("23")
+    assert sorted(result) == [
+        "ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"
+    ]
+
+
+def test_letter_combinations_single_three():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    assert sorted(Solution().letterCombinations("2")) == ["a", "b", "c"]
+
+
+def test_letter_combinations_single_four():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    assert sorted(Solution().letterCombinations("7")) == ["p", "q", "r", "s"]
+    assert sorted(Solution().letterCombinations("9")) == ["w", "x", "y", "z"]
+
+
+def test_letter_combinations_repeated_digit():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    assert sorted(Solution().letterCombinations("22")) == [
+        "aa", "ab", "ac", "ba", "bb", "bc", "ca", "cb", "cc"
+    ]
+
+
+def test_letter_combinations_four_letter_pair():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    result = Solution().letterCombinations("79")
+    assert len(result) == 16
+    assert len(set(result)) == 16
+    assert "pw" in result and "sz" in result
+
+
+def test_letter_combinations_three_digits():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    result = Solution().letterCombinations("234")
+    assert len(result) == 27
+    assert len(set(result)) == 27
+    assert all(len(s) == 3 for s in result)
+
+
+def test_letter_combinations_max_length():
+    Solution = _load("letter_combinations", "电话号码的字母组合.py").Solution
+    result = Solution().letterCombinations("2379")
+    assert len(result) == 144
+    assert len(set(result)) == 144
+    assert all(len(s) == 4 for s in result)
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
