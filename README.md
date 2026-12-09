@@ -72,6 +72,9 @@
 | 62 | [子集](https://leetcode.cn/problems/subsets/) | 中等 | 数组 · 回溯 / 位运算 | [📝](notes/62-子集.md) | [🐍](solutions/子集.py) |
 | 63 | [最长递增子序列](https://leetcode.cn/problems/longest-increasing-subsequence/) | 中等 | 动态规划 · LIS / 二分查找 | [📝](notes/63-最长递增子序列.md) | [🐍](solutions/最长递增子序列.py) |
 | 64 | [电话号码的字母组合](https://leetcode.cn/problems/letter-combinations-of-a-phone-number/) | 中等 | 字符串 · 哈希表 / 回溯 | [📝](notes/64-电话号码的字母组合.md) | [🐍](solutions/电话号码的字母组合.py) |
+| 65 | [单词拆分](https://leetcode.cn/problems/word-break/) | 中等 | 字符串 · 记忆化搜索 / 动态规划 | [📝](notes/65-单词拆分.md) | [🐍](solutions/单词拆分.py) |
+| 66 | [岛屿数量](https://leetcode.cn/problems/number-of-islands/) | 中等 | 矩阵 · DFS / 连通分量 | [📝](notes/66-岛屿数量.md) | [🐍](solutions/岛屿数量.py) |
+| 67 | [跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) | 中等 | 数组 · 贪心 / 分层边界 | [📝](notes/67-跳跃游戏%20II.md) | [🐍](solutions/跳跃游戏%20II.py) |
 
 ## 目录结构
 
@@ -142,7 +145,10 @@ Algorithm-Notes/
 │   ├── 61-二叉树中的最大路径和.md
 │   ├── 62-子集.md
 │   ├── 63-最长递增子序列.md
-│   └── 64-电话号码的字母组合.md
+│   ├── 64-电话号码的字母组合.md
+│   ├── 65-单词拆分.md
+│   ├── 66-岛屿数量.md
+│   └── 67-跳跃游戏 II.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -207,7 +213,10 @@ Algorithm-Notes/
 │   ├── 二叉树中的最大路径和.py
 │   ├── 子集.py
 │   ├── 最长递增子序列.py
-│   └── 电话号码的字母组合.py
+│   ├── 电话号码的字母组合.py
+│   ├── 单词拆分.py
+│   ├── 岛屿数量.py
+│   └── 跳跃游戏 II.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

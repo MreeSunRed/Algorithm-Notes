@@ -3034,6 +3034,140 @@ def test_letter_combinations_max_length():
     assert all(len(s) == 4 for s in result)
 
 
+# ---------------------------------------------------------------- 65. 单词拆分
+
+def test_word_break_classic():
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("leetcode", ["leet", "code"]) is True
+
+
+def test_word_break_reuse_word():
+    """字典中的单词允许重复使用。"""
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("applepenapple", ["apple", "pen"]) is True
+
+
+def test_word_break_false_branching():
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("catsandog", ["cats", "dog", "sand", "and", "cat"]) is False
+
+
+def test_word_break_single_char():
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("a", ["a"]) is True
+    assert Solution().wordBreak("a", ["b"]) is False
+
+
+def test_word_break_backtrack_over_greedy():
+    """贪心选最长前缀 'car' 会失败，必须回溯改选 'ca' + 'rs'。"""
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("cars", ["car", "ca", "rs"]) is True
+
+
+def test_word_break_memo_stress():
+    """指数级重叠子问题压测，验证记忆化生效。"""
+    Solution = _load("word_break", "单词拆分.py").Solution
+    assert Solution().wordBreak("a" * 30 + "b", ["a", "aa", "aaa", "aaaa", "aaaaa"]) is False
+
+
+# ---------------------------------------------------------------- 66. 岛屿数量
+
+def test_num_islands_single_large():
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    grid = [
+        ["1", "1", "1", "1", "0"],
+        ["1", "1", "0", "1", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "0", "0", "0"],
+    ]
+    assert Solution().numIslands(grid) == 1
+
+
+def test_num_islands_three_islands():
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    grid = [
+        ["1", "1", "0", "0", "0"],
+        ["1", "1", "0", "0", "0"],
+        ["0", "0", "1", "0", "0"],
+        ["0", "0", "0", "1", "1"],
+    ]
+    assert Solution().numIslands(grid) == 3
+
+
+def test_num_islands_all_water_and_all_land():
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    assert Solution().numIslands([["0", "0"], ["0", "0"]]) == 0
+    assert Solution().numIslands([["1", "1"], ["1", "1"]]) == 1
+
+
+def test_num_islands_single_cell():
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    assert Solution().numIslands([["1"]]) == 1
+    assert Solution().numIslands([["0"]]) == 0
+
+
+def test_num_islands_diagonal_not_connected():
+    """斜向相邻不算连通，3x3 棋盘格应有 5 座独立岛屿。"""
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    grid = [
+        ["1", "0", "1"],
+        ["0", "1", "0"],
+        ["1", "0", "1"],
+    ]
+    assert Solution().numIslands(grid) == 5
+
+
+def test_num_islands_does_not_mutate_input():
+    Solution = _load("num_islands", "岛屿数量.py").Solution
+    grid = [
+        ["1", "0", "1"],
+        ["1", "0", "0"],
+    ]
+    snapshot = [row[:] for row in grid]
+    assert Solution().numIslands(grid) == 2
+    assert grid == snapshot
+
+
+# -------------------------------------------------------------- 67. 跳跃游戏 II
+
+def test_jump_ii_classic_one():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([2, 3, 1, 1, 4]) == 2
+
+
+def test_jump_ii_classic_two():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([2, 3, 0, 1, 4]) == 2
+
+
+def test_jump_ii_single_element():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([0]) == 0
+    assert Solution().jump([5]) == 0
+
+
+def test_jump_ii_two_elements():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([1, 2]) == 1
+    assert Solution().jump([2, 1]) == 1
+
+
+def test_jump_ii_all_ones():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([1, 1, 1, 1]) == 3
+
+
+def test_jump_ii_large_first_step():
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([10, 0, 0, 0, 0]) == 1
+
+
+def test_jump_ii_exact_landing_no_extra_jump():
+    """边界恰好落在终点下标 len(nums) - 1 时，不能多算一次跳跃。"""
+    Solution = _load("jump_game_ii", "跳跃游戏 II.py").Solution
+    assert Solution().jump([1, 2, 1, 1, 1]) == 3
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
