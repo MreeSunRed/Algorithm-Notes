@@ -3168,6 +3168,48 @@ def test_jump_ii_exact_landing_no_extra_jump():
     assert Solution().jump([1, 2, 1, 1, 1]) == 3
 
 
+# ------------------------------------------------------------ 68. 乘积最大子数组
+
+def test_max_product_classic_one():
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([2, 3, -2, 4]) == 6
+
+
+def test_max_product_classic_zero_split():
+    """0 分隔两个负数，不能跨过 0 拼接成 [-2, -1]。"""
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([-2, 0, -1]) == 0
+
+
+def test_max_product_single_element():
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([-2]) == -2
+    assert Solution().maxProduct([5]) == 5
+
+
+def test_max_product_double_negative_flip():
+    """偶数个负数负负得正，需要靠 num_min 翻盘。"""
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([-2, 3, -4]) == 24
+
+
+def test_max_product_leading_zero():
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([0, 2]) == 2
+
+
+def test_max_product_all_negatives():
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([-1, -2, -9, -6]) == 108
+    assert Solution().maxProduct([-1, -2, -3]) == 6
+
+
+def test_max_product_large_linear_time():
+    """长数组压测，验证 O(n) 复杂度不会超时。"""
+    Solution = _load("max_product", "乘积最大子数组.py").Solution
+    assert Solution().maxProduct([1] * 20000) == 1
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
