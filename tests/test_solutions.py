@@ -3210,6 +3210,60 @@ def test_max_product_large_linear_time():
     assert Solution().maxProduct([1] * 20000) == 1
 
 
+# ------------------------------------------------------------ 69. 腐烂的橘子
+
+def test_rotting_oranges_classic_four_minutes():
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]]) == 4
+
+
+def test_rotting_oranges_unreachable_fresh():
+    """左下角新鲜橘子被 0 隔开，永远不会腐烂。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[2, 1, 1], [0, 1, 1], [1, 0, 1]]) == -1
+
+
+def test_rotting_oranges_no_fresh_oranges():
+    """初始已没有新鲜橘子时直接返回 0。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[0, 2]]) == 0
+    assert Solution().orangesRotting([[2, 2], [2, 2]]) == 0
+
+
+def test_rotting_oranges_all_empty_grid():
+    """网格中没有任何橘子时返回 0。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[0]]) == 0
+    assert Solution().orangesRotting([[0, 0], [0, 0]]) == 0
+
+
+def test_rotting_oranges_no_rotten_source():
+    """只有新鲜橘子而无腐烂源时返回 -1。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[1]]) == -1
+    assert Solution().orangesRotting([[1, 1, 0], [0, 1, 1]]) == -1
+
+
+def test_rotting_oranges_multi_source_simultaneous():
+    """多个腐烂橘子并行扩散并在中间汇合，不能重复计数。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[2, 1, 1, 1, 2]]) == 2
+    assert Solution().orangesRotting([[2, 1, 1], [1, 1, 1], [1, 1, 2]]) == 2
+
+
+def test_rotting_oranges_non_square_single_row_col():
+    """单行与单列非方阵，验证行/列边界判断不混用。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[2, 1, 1, 1]]) == 3
+    assert Solution().orangesRotting([[2], [1], [1]]) == 2
+
+
+def test_rotting_oranges_isolated_fresh_component():
+    """一侧连通块完全腐烂，另一侧孤立新鲜橘子无法触达。"""
+    Solution = _load("rotting_oranges", "腐烂的橘子.py").Solution
+    assert Solution().orangesRotting([[2, 1, 0, 1], [1, 1, 0, 1]]) == -1
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
