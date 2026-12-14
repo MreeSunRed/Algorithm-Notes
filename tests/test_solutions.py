@@ -3264,6 +3264,45 @@ def test_rotting_oranges_isolated_fresh_component():
     assert Solution().orangesRotting([[2, 1, 0, 1], [1, 1, 0, 1]]) == -1
 
 
+# ---------------------------------------------------------------- 70. 组合总和
+
+def test_combination_sum_classic_one():
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    result = Solution().combinationSum([2, 3, 6, 7], 7)
+    assert normalize_groups(result) == [[2, 2, 3], [7]]
+
+
+def test_combination_sum_classic_two():
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    result = Solution().combinationSum([2, 3, 5], 8)
+    assert normalize_groups(result) == [[2, 2, 2, 2], [2, 3, 3], [3, 5]]
+
+
+def test_combination_sum_no_solution():
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    assert Solution().combinationSum([2], 1) == []
+
+
+def test_combination_sum_single_exact_match():
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    assert Solution().combinationSum([7], 7) == [[7]]
+
+
+def test_combination_sum_unsorted_candidates():
+    """乱序候选数组也能正确生成无重复组合。"""
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    result = Solution().combinationSum([8, 7, 4, 3], 11)
+    assert normalize_groups(result) == [[3, 4, 4], [3, 8], [4, 7]]
+
+
+def test_combination_sum_repeated_no_duplicate_perms():
+    """同一数字可重复选取多次，但结果中不能出现顺序不同的重复组合，且不共享引用。"""
+    Solution = _load("combination_sum", "组合总和.py").Solution
+    result = Solution().combinationSum([2, 3], 6)
+    assert normalize_groups(result) == [[2, 2, 2], [3, 3]]
+    assert len({id(group) for group in result}) == len(result)
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():

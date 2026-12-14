@@ -77,6 +77,7 @@
 | 67 | [跳跃游戏 II](https://leetcode.cn/problems/jump-game-ii/) | 中等 | 数组 · 贪心 / 分层边界 | [📝](notes/67-跳跃游戏%20II.md) | [🐍](solutions/跳跃游戏%20II.py) |
 | 68 | [乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/) | 中等 | 数组 · 动态规划 / 极值维护 | [📝](notes/68-乘积最大子数组.md) | [🐍](solutions/乘积最大子数组.py) |
 | 69 | [腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/) | 中等 | 矩阵 · 多源 BFS / 层序扩散 | [📝](notes/69-腐烂的橘子.md) | [🐍](solutions/腐烂的橘子.py) |
+| 70 | [组合总和](https://leetcode.cn/problems/combination-sum/) | 中等 | 数组 · 回溯 / 可重复选取 | [📝](notes/70-组合总和.md) | [🐍](solutions/组合总和.py) |
 
 ## 目录结构
 
@@ -152,7 +153,8 @@ Algorithm-Notes/
 │   ├── 66-岛屿数量.md
 │   ├── 67-跳跃游戏 II.md
 │   ├── 68-乘积最大子数组.md
-│   └── 69-腐烂的橘子.md
+│   ├── 69-腐烂的橘子.md
+│   └── 70-组合总和.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -222,7 +224,8 @@ Algorithm-Notes/
 │   ├── 岛屿数量.py
 │   ├── 跳跃游戏 II.py
 │   ├── 乘积最大子数组.py
-│   └── 腐烂的橘子.py
+│   ├── 腐烂的橘子.py
+│   └── 组合总和.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```
