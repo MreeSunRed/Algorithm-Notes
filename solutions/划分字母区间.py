@@ -2,10 +2,7 @@ class Solution:
     def partitionLabels(self, s: str) -> list[int]:
         last_hash = {}
         for i, ch in enumerate(s):
-            if ch not in last_hash:
-                last_hash[ch] = i
-            else:
-                last_hash[ch] = i
+            last_hash[ch] = i
         i = 0
         res = []
 
