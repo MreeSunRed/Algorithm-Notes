@@ -3303,6 +3303,49 @@ def test_combination_sum_repeated_no_duplicate_perms():
     assert len({id(group) for group in result}) == len(result)
 
 
+# -------------------------------------------------------------- 71. 划分字母区间
+
+def test_partition_labels_classic_one():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("ababcbacadefegdehijhklij") == [9, 7, 8]
+
+
+def test_partition_labels_classic_two():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("eccbbbbdec") == [10]
+
+
+def test_partition_labels_single_char():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("a") == [1]
+
+
+def test_partition_labels_all_unique():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("abcdef") == [1, 1, 1, 1, 1, 1]
+
+
+def test_partition_labels_all_same():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("aaaaa") == [5]
+
+
+def test_partition_labels_chain_extension():
+    """中途字符多次向后拉长当前片段右边界。"""
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("abccaddbeffe") == [8, 4]
+
+
+def test_partition_labels_repeated_pairs():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("aabbcc") == [2, 2, 2]
+
+
+def test_partition_labels_empty():
+    Solution = _load("partition_labels", "划分字母区间.py").Solution
+    assert Solution().partitionLabels("") == []
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
