@@ -3346,6 +3346,47 @@ def test_partition_labels_empty():
     assert Solution().partitionLabels("") == []
 
 
+# -------------------------------------------------------------- 72. 分割等和子集
+
+def test_can_partition_classic_true():
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([1, 5, 11, 5]) is True
+
+
+def test_can_partition_classic_false_odd_sum():
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([1, 2, 3, 5]) is False
+
+
+def test_can_partition_no_reuse_same_element():
+    """0-1 背包核心陷阱：若允许同一元素复用，[1, 2, 5] 会误判成 True。"""
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([1, 2, 5]) is False
+
+
+def test_can_partition_single_element():
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([1]) is False
+    assert Solution().canPartition([2]) is False
+
+
+def test_can_partition_two_equal_elements():
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([100, 100]) is True
+
+
+def test_can_partition_even_sum_unreachable():
+    """总和为偶数 12，但任何子集都凑不出 6。"""
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([2, 2, 3, 5]) is False
+
+
+def test_can_partition_larger_array():
+    Solution = _load("partition_equal_subset_sum", "分割等和子集.py").Solution
+    assert Solution().canPartition([1, 2, 3, 4, 5, 6, 7]) is True
+    assert Solution().canPartition([1] * 100) is True
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():

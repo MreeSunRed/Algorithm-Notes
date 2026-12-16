@@ -79,6 +79,7 @@
 | 69 | [腐烂的橘子](https://leetcode.cn/problems/rotting-oranges/) | 中等 | 矩阵 · 多源 BFS / 层序扩散 | [📝](notes/69-腐烂的橘子.md) | [🐍](solutions/腐烂的橘子.py) |
 | 70 | [组合总和](https://leetcode.cn/problems/combination-sum/) | 中等 | 数组 · 回溯 / 可重复选取 | [📝](notes/70-组合总和.md) | [🐍](solutions/组合总和.py) |
 | 71 | [划分字母区间](https://leetcode.cn/problems/partition-labels/) | 中等 | 字符串 · 贪心 / 哈希表 | [📝](notes/71-划分字母区间.md) | [🐍](solutions/划分字母区间.py) |
+| 72 | [分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/) | 中等 | 动态规划 · 0-1 背包 | [📝](notes/72-分割等和子集.md) | [🐍](solutions/分割等和子集.py) |
 
 ## 目录结构
 
@@ -156,7 +157,8 @@ Algorithm-Notes/
 │   ├── 68-乘积最大子数组.md
 │   ├── 69-腐烂的橘子.md
 │   ├── 70-组合总和.md
-│   └── 71-划分字母区间.md
+│   ├── 71-划分字母区间.md
+│   └── 72-分割等和子集.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -228,7 +230,8 @@ Algorithm-Notes/
 │   ├── 乘积最大子数组.py
 │   ├── 腐烂的橘子.py
 │   ├── 组合总和.py
-│   └── 划分字母区间.py
+│   ├── 划分字母区间.py
+│   └── 分割等和子集.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```
