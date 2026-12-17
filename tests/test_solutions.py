@@ -3387,6 +3387,51 @@ def test_can_partition_larger_array():
     assert Solution().canPartition([1] * 100) is True
 
 
+# -------------------------------------------------------------- 73. 搜索插入位置
+
+def test_search_insert_found():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([1, 3, 5, 6], 5) == 2
+    assert Solution().searchInsert([1, 3, 5, 6], 1) == 0
+    assert Solution().searchInsert([1, 3, 5, 6], 6) == 3
+
+
+def test_search_insert_middle():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([1, 3, 5, 6], 2) == 1
+    assert Solution().searchInsert([1, 3, 5, 6], 4) == 2
+
+
+def test_search_insert_at_end():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([1, 3, 5, 6], 7) == 4
+
+
+def test_search_insert_at_beginning():
+    """target 小于全部元素时触发 right == -1，应插入索引 0。"""
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([1, 3, 5, 6], 0) == 0
+
+
+def test_search_insert_single_element():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([1], 0) == 0
+    assert Solution().searchInsert([1], 1) == 0
+    assert Solution().searchInsert([1], 2) == 1
+
+
+def test_search_insert_empty():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([], 5) == 0
+
+
+def test_search_insert_with_negatives():
+    Solution = _load("search_insert", "搜索插入位置.py").Solution
+    assert Solution().searchInsert([-5, -2, 0, 4], -3) == 1
+    assert Solution().searchInsert([-5, -2, 0, 4], -5) == 0
+    assert Solution().searchInsert([-5, -2, 0, 4], -10) == 0
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
