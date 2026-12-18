@@ -81,6 +81,7 @@
 | 71 | [划分字母区间](https://leetcode.cn/problems/partition-labels/) | 中等 | 字符串 · 贪心 / 哈希表 | [📝](notes/71-划分字母区间.md) | [🐍](solutions/划分字母区间.py) |
 | 72 | [分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/) | 中等 | 动态规划 · 0-1 背包 | [📝](notes/72-分割等和子集.md) | [🐍](solutions/分割等和子集.py) |
 | 73 | [搜索插入位置](https://leetcode.cn/problems/search-insert-position/) | 简单 | 数组 · 二分查找 | [📝](notes/73-搜索插入位置.md) | [🐍](solutions/搜索插入位置.py) |
+| 74 | [括号生成](https://leetcode.cn/problems/generate-parentheses/) | 中等 | 字符串 · 回溯 / 剪枝 | [📝](notes/74-括号生成.md) | [🐍](solutions/括号生成.py) |
 
 ## 目录结构
 
@@ -160,7 +161,8 @@ Algorithm-Notes/
 │   ├── 70-组合总和.md
 │   ├── 71-划分字母区间.md
 │   ├── 72-分割等和子集.md
-│   └── 73-搜索插入位置.md
+│   ├── 73-搜索插入位置.md
+│   └── 74-括号生成.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -234,7 +236,8 @@ Algorithm-Notes/
 │   ├── 组合总和.py
 │   ├── 划分字母区间.py
 │   ├── 分割等和子集.py
-│   └── 搜索插入位置.py
+│   ├── 搜索插入位置.py
+│   └── 括号生成.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```

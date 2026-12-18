@@ -3432,6 +3432,57 @@ def test_search_insert_with_negatives():
     assert Solution().searchInsert([-5, -2, 0, 4], -10) == 0
 
 
+# ---------------------------------------------------------------- 74. 括号生成
+
+def _is_valid_parens(s):
+    balance = 0
+    for ch in s:
+        balance += 1 if ch == "(" else -1
+        if balance < 0:
+            return False
+    return balance == 0
+
+
+def test_generate_parenthesis_n1():
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    assert Solution().generateParenthesis(1) == ["()"]
+
+
+def test_generate_parenthesis_n2():
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    assert sorted(Solution().generateParenthesis(2)) == ["(())", "()()"]
+
+
+def test_generate_parenthesis_n3():
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    assert sorted(Solution().generateParenthesis(3)) == [
+        "((()))", "(()())", "(())()", "()(())", "()()()"
+    ]
+
+
+def test_generate_parenthesis_n4_catalan():
+    """n=4 对应卡特兰数 C_4 = 14，验证无重复、长度正确且全部有效。"""
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    result = Solution().generateParenthesis(4)
+    assert len(result) == 14
+    assert len(set(result)) == 14
+    assert all(len(s) == 8 and _is_valid_parens(s) for s in result)
+
+
+def test_generate_parenthesis_n5_catalan():
+    """n=5 对应卡特兰数 C_5 = 42。"""
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    result = Solution().generateParenthesis(5)
+    assert len(result) == 42
+    assert len(set(result)) == 42
+    assert all(len(s) == 10 and _is_valid_parens(s) for s in result)
+
+
+def test_generate_parenthesis_n0():
+    Solution = _load("generate_parentheses", "括号生成.py").Solution
+    assert Solution().generateParenthesis(0) == [""]
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
