@@ -3483,6 +3483,121 @@ def test_generate_parenthesis_n0():
     assert Solution().generateParenthesis(0) == [""]
 
 
+# ---------------------------------------------------------------- 75. 矩阵置零
+
+def test_set_zeroes_classic_one():
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+    Solution().setZeroes(matrix)
+    assert matrix == [[1, 0, 1], [0, 0, 0], [1, 0, 1]]
+
+
+def test_set_zeroes_classic_two():
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]
+    Solution().setZeroes(matrix)
+    assert matrix == [[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]
+
+
+def test_set_zeroes_first_row_only():
+    """首行含 0 但首列不含 0，验证 matrix[0][0] 被改写后不会误触 col0。"""
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[1, 0, 3], [4, 5, 6]]
+    Solution().setZeroes(matrix)
+    assert matrix == [[0, 0, 0], [4, 0, 6]]
+
+
+def test_set_zeroes_first_col_only():
+    """首列含 0 但首行不含 0，验证不会误触 row0。"""
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[1, 2], [0, 4], [5, 6]]
+    Solution().setZeroes(matrix)
+    assert matrix == [[0, 2], [0, 0], [0, 6]]
+
+
+def test_set_zeroes_single_dimensions():
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    m1 = [[1, 0, 1]]
+    Solution().setZeroes(m1)
+    assert m1 == [[0, 0, 0]]
+
+    m2 = [[1], [0], [1]]
+    Solution().setZeroes(m2)
+    assert m2 == [[0], [0], [0]]
+
+    m3 = [[0]]
+    Solution().setZeroes(m3)
+    assert m3 == [[0]]
+
+    m4 = [[7]]
+    Solution().setZeroes(m4)
+    assert m4 == [[7]]
+
+
+def test_set_zeroes_no_zero():
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[1, 2], [3, 4]]
+    Solution().setZeroes(matrix)
+    assert matrix == [[1, 2], [3, 4]]
+
+
+def test_set_zeroes_negative_and_in_place():
+    Solution = _load("set_matrix_zeroes", "矩阵置零.py").Solution
+    matrix = [[-1, -2, 0], [3, -4, 5]]
+    ref = matrix
+    ret = Solution().setZeroes(matrix)
+    assert ret is None
+    assert matrix is ref
+    assert matrix == [[0, 0, 0], [3, -4, 0]]
+
+
+# -------------------------------------------------------------- 76. 最长有效括号
+
+def test_longest_valid_parentheses_classic_one():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("(()") == 2
+
+
+def test_longest_valid_parentheses_classic_two():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses(")()())") == 4
+
+
+def test_longest_valid_parentheses_empty():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("") == 0
+
+
+def test_longest_valid_parentheses_all_valid():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("()(())") == 6
+    assert Solution().longestValidParentheses("((()))") == 6
+
+
+def test_longest_valid_parentheses_separated_by_left():
+    """未匹配的 '(' 隔断前后两段有效括号，不能错误拼接。"""
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("()(()") == 2
+
+
+def test_longest_valid_parentheses_no_valid():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("((((") == 0
+    assert Solution().longestValidParentheses("))))") == 0
+    assert Solution().longestValidParentheses(")(") == 0
+
+
+def test_longest_valid_parentheses_leading_right():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses(")(()())") == 6
+
+
+def test_longest_valid_parentheses_nested_and_concat():
+    Solution = _load("longest_valid_parens", "最长有效括号.py").Solution
+    assert Solution().longestValidParentheses("(()(((()") == 2
+    assert Solution().longestValidParentheses("()()(()())") == 10
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():

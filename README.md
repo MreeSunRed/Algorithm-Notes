@@ -82,6 +82,8 @@
 | 72 | [分割等和子集](https://leetcode.cn/problems/partition-equal-subset-sum/) | 中等 | 动态规划 · 0-1 背包 | [📝](notes/72-分割等和子集.md) | [🐍](solutions/分割等和子集.py) |
 | 73 | [搜索插入位置](https://leetcode.cn/problems/search-insert-position/) | 简单 | 数组 · 二分查找 | [📝](notes/73-搜索插入位置.md) | [🐍](solutions/搜索插入位置.py) |
 | 74 | [括号生成](https://leetcode.cn/problems/generate-parentheses/) | 中等 | 字符串 · 回溯 / 剪枝 | [📝](notes/74-括号生成.md) | [🐍](solutions/括号生成.py) |
+| 75 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 中等 | 矩阵 · 原地标记 / O(1) 空间 | [📝](notes/75-矩阵置零.md) | [🐍](solutions/矩阵置零.py) |
+| 76 | [最长有效括号](https://leetcode.cn/problems/longest-valid-parentheses/) | 困难 | 字符串 · 栈 / 动态规划 | [📝](notes/76-最长有效括号.md) | [🐍](solutions/最长有效括号.py) |
 
 ## 目录结构
 
@@ -162,7 +164,9 @@ Algorithm-Notes/
 │   ├── 71-划分字母区间.md
 │   ├── 72-分割等和子集.md
 │   ├── 73-搜索插入位置.md
-│   └── 74-括号生成.md
+│   ├── 74-括号生成.md
+│   ├── 75-矩阵置零.md
+│   └── 76-最长有效括号.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -237,7 +241,9 @@ Algorithm-Notes/
 │   ├── 划分字母区间.py
 │   ├── 分割等和子集.py
 │   ├── 搜索插入位置.py
-│   └── 括号生成.py
+│   ├── 括号生成.py
+│   ├── 矩阵置零.py
+│   └── 最长有效括号.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```
