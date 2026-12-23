@@ -3598,6 +3598,105 @@ def test_longest_valid_parentheses_nested_and_concat():
     assert Solution().longestValidParentheses("()()(()())") == 10
 
 
+# -------------------------------------------------------- 77. 数组中的第K个最大元素
+
+def test_kth_largest_classic_one():
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    assert Solution().findKthLargest([3, 2, 1, 5, 6, 4], 2) == 5
+
+
+def test_kth_largest_classic_with_duplicates():
+    """含重复元素时按排序后的第 k 大计数，不能去重。"""
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    assert Solution().findKthLargest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4
+
+
+def test_kth_largest_single_element():
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    assert Solution().findKthLargest([1], 1) == 1
+
+
+def test_kth_largest_extremes_k1_and_kn():
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    assert Solution().findKthLargest([3, 1, 2], 1) == 3
+    assert Solution().findKthLargest([3, 1, 2], 3) == 1
+
+
+def test_kth_largest_all_negatives():
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    assert Solution().findKthLargest([-1, -5, -2, -3], 2) == -2
+
+
+def test_kth_largest_all_equal_and_no_mutation():
+    Solution = _load("kth_largest", "数组中的第K个最大元素.py").Solution
+    nums = [5, 5, 5, 5, 5]
+    assert Solution().findKthLargest(nums, 3) == 5
+    assert nums == [5, 5, 5, 5, 5]
+
+
+# -------------------------------------------------------------- 78. 搜索二维矩阵
+
+def test_search_matrix_classic_found():
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    matrix = [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
+    ]
+    assert Solution().searchMatrix(matrix, 3) is True
+
+
+def test_search_matrix_classic_not_found():
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    matrix = [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
+    ]
+    assert Solution().searchMatrix(matrix, 13) is False
+
+
+def test_search_matrix_single_cell():
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    assert Solution().searchMatrix([[1]], 1) is True
+    assert Solution().searchMatrix([[1]], 0) is False
+    assert Solution().searchMatrix([[1]], 2) is False
+
+
+def test_search_matrix_single_row_and_col():
+    """验证非方阵（单行与单列）下 mid // n、mid % n 映射正确且不漏中点。"""
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    assert Solution().searchMatrix([[1, 3, 5]], 3) is True
+    assert Solution().searchMatrix([[1, 3, 5]], 1) is True
+    assert Solution().searchMatrix([[1, 3, 5]], 5) is True
+    assert Solution().searchMatrix([[1, 3, 5]], 4) is False
+    assert Solution().searchMatrix([[1], [3], [5]], 3) is True
+    assert Solution().searchMatrix([[1], [3], [5]], 5) is True
+    assert Solution().searchMatrix([[1], [3], [5]], 2) is False
+
+
+def test_search_matrix_first_and_last_elements():
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    matrix = [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
+    ]
+    assert Solution().searchMatrix(matrix, 1) is True
+    assert Solution().searchMatrix(matrix, 60) is True
+
+
+def test_search_matrix_out_of_range():
+    Solution = _load("search_matrix", "搜索二维矩阵.py").Solution
+    matrix = [
+        [1, 3, 5, 7],
+        [10, 11, 16, 20],
+        [23, 30, 34, 60],
+    ]
+    assert Solution().searchMatrix(matrix, 0) is False
+    assert Solution().searchMatrix(matrix, 100) is False
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():

@@ -84,6 +84,8 @@
 | 74 | [括号生成](https://leetcode.cn/problems/generate-parentheses/) | 中等 | 字符串 · 回溯 / 剪枝 | [📝](notes/74-括号生成.md) | [🐍](solutions/括号生成.py) |
 | 75 | [矩阵置零](https://leetcode.cn/problems/set-matrix-zeroes/) | 中等 | 矩阵 · 原地标记 / O(1) 空间 | [📝](notes/75-矩阵置零.md) | [🐍](solutions/矩阵置零.py) |
 | 76 | [最长有效括号](https://leetcode.cn/problems/longest-valid-parentheses/) | 困难 | 字符串 · 栈 / 动态规划 | [📝](notes/76-最长有效括号.md) | [🐍](solutions/最长有效括号.py) |
+| 77 | [数组中的第K个最大元素](https://leetcode.cn/problems/kth-largest-element-in-an-array/) | 中等 | 数组 · 堆 / 快速选择 | [📝](notes/77-数组中的第K个最大元素.md) | [🐍](solutions/数组中的第K个最大元素.py) |
+| 78 | [搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix/) | 中等 | 矩阵 · 二分查找 / 坐标映射 | [📝](notes/78-搜索二维矩阵.md) | [🐍](solutions/搜索二维矩阵.py) |
 
 ## 目录结构
 
@@ -166,7 +168,9 @@ Algorithm-Notes/
 │   ├── 73-搜索插入位置.md
 │   ├── 74-括号生成.md
 │   ├── 75-矩阵置零.md
-│   └── 76-最长有效括号.md
+│   ├── 76-最长有效括号.md
+│   ├── 77-数组中的第K个最大元素.md
+│   └── 78-搜索二维矩阵.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -243,7 +247,9 @@ Algorithm-Notes/
 │   ├── 搜索插入位置.py
 │   ├── 括号生成.py
 │   ├── 矩阵置零.py
-│   └── 最长有效括号.py
+│   ├── 最长有效括号.py
+│   ├── 数组中的第K个最大元素.py
+│   └── 搜索二维矩阵.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```
