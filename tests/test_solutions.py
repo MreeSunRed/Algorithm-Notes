@@ -3697,6 +3697,60 @@ def test_search_matrix_out_of_range():
     assert Solution().searchMatrix(matrix, 100) is False
 
 
+# ---------------------------------------------------------------- 79. 单词搜索
+
+def test_word_search_classic_abcced():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    board = [
+        ["A", "B", "C", "E"],
+        ["S", "F", "C", "S"],
+        ["A", "D", "E", "E"],
+    ]
+    assert Solution().exist(board, "ABCCED") is True
+
+
+def test_word_search_classic_see():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    board = [
+        ["A", "B", "C", "E"],
+        ["S", "F", "C", "S"],
+        ["A", "D", "E", "E"],
+    ]
+    assert Solution().exist(board, "SEE") is True
+
+
+def test_word_search_cannot_reuse_cell():
+    """同一单元格不能重复使用，'ABCB' 必须返回 False。"""
+    Solution = _load("word_search", "单词搜索.py").Solution
+    board = [
+        ["A", "B", "C", "E"],
+        ["S", "F", "C", "S"],
+        ["A", "D", "E", "E"],
+    ]
+    assert Solution().exist(board, "ABCB") is False
+
+
+def test_word_search_single_cell():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    assert Solution().exist([["a"]], "a") is True
+    assert Solution().exist([["a"]], "b") is False
+
+
+def test_word_search_diagonal_not_allowed():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    assert Solution().exist([["a", "b"], ["c", "d"]], "abcd") is False
+
+
+def test_word_search_full_grid_path():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    assert Solution().exist([["a", "b"], ["c", "d"]], "acdb") is True
+
+
+def test_word_search_word_longer_than_board():
+    Solution = _load("word_search", "单词搜索.py").Solution
+    assert Solution().exist([["a", "a"]], "aaa") is False
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
