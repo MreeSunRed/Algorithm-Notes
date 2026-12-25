@@ -3751,6 +3751,62 @@ def test_word_search_word_longer_than_board():
     assert Solution().exist([["a", "a"]], "aaa") is False
 
 
+# ---------------------------------------------------------------- 80. 螺旋矩阵
+
+def test_spiral_matrix_3x3_square():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    matrix = [
+        [1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9],
+    ]
+    assert Solution().spiralOrder(matrix) == [1, 2, 3, 6, 9, 8, 7, 4, 5]
+
+
+def test_spiral_matrix_3x4_rectangle():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    matrix = [
+        [1, 2, 3, 4],
+        [5, 6, 7, 8],
+        [9, 10, 11, 12],
+    ]
+    assert Solution().spiralOrder(matrix) == [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]
+
+
+def test_spiral_matrix_4x2_tall_rectangle():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    matrix = [
+        [1, 2],
+        [3, 4],
+        [5, 6],
+        [7, 8],
+    ]
+    assert Solution().spiralOrder(matrix) == [1, 2, 4, 6, 8, 7, 5, 3]
+
+
+def test_spiral_matrix_single_cell():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    assert Solution().spiralOrder([[1]]) == [1]
+
+
+def test_spiral_matrix_single_row_and_col():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    assert Solution().spiralOrder([[1, 2, 3, 4]]) == [1, 2, 3, 4]
+    assert Solution().spiralOrder([[1], [2], [3], [4]]) == [1, 2, 3, 4]
+
+
+def test_spiral_matrix_2x2_even_square():
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    assert Solution().spiralOrder([[1, 2], [3, 4]]) == [1, 2, 4, 3]
+
+
+def test_spiral_matrix_boundary_value_minus_100():
+    """验证题目下界 -100 可被正常读取，不会与哨兵标记 -101 冲突。"""
+    Solution = _load("spiral_matrix", "螺旋矩阵.py").Solution
+    matrix = [[-100, 0], [100, -100]]
+    assert Solution().spiralOrder(matrix) == [-100, 0, -100, 100]
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():
