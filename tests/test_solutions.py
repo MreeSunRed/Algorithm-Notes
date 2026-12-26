@@ -3807,6 +3807,45 @@ def test_spiral_matrix_boundary_value_minus_100():
     assert Solution().spiralOrder(matrix) == [-100, 0, -100, 100]
 
 
+# ------------------------------------------------------------ 81. 前 K 个高频元素
+
+def test_top_k_frequent_classic():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    assert sorted(Solution().topKFrequent([1, 1, 1, 2, 2, 3], 2)) == [1, 2]
+
+
+def test_top_k_frequent_single():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    assert Solution().topKFrequent([1], 1) == [1]
+
+
+def test_top_k_frequent_negatives():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    assert sorted(Solution().topKFrequent([-1, -1, 2, 2, 2, 3], 2)) == [-1, 2]
+
+
+def test_top_k_frequent_k_equals_unique():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    result = Solution().topKFrequent([4, 1, -1, 2, -1, 2, 3], 5)
+    assert sorted(result) == [-1, 1, 2, 3, 4]
+
+
+def test_top_k_frequent_all_same():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    assert Solution().topKFrequent([7, 7, 7, 7], 1) == [7]
+
+
+def test_top_k_frequent_unsorted():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    result = Solution().topKFrequent([5, 3, 1, 1, 1, 3, 73, 1], 2)
+    assert sorted(result) == [1, 3]
+
+
+def test_top_k_frequent_top_one():
+    Solution = _load("top_k_frequent", "前 K 个高频元素.py").Solution
+    assert Solution().topKFrequent([10, 20, 30, 20, 10, 20], 1) == [20]
+
+
 # ------------------------------------------------------------------ 运行入口
 
 def _run_all():

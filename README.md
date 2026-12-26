@@ -88,6 +88,7 @@
 | 78 | [搜索二维矩阵](https://leetcode.cn/problems/search-a-2d-matrix/) | 中等 | 矩阵 · 二分查找 / 坐标映射 | [📝](notes/78-搜索二维矩阵.md) | [🐍](solutions/搜索二维矩阵.py) |
 | 79 | [单词搜索](https://leetcode.cn/problems/word-search/) | 中等 | 矩阵 · DFS / 原地回溯 | [📝](notes/79-单词搜索.md) | [🐍](solutions/单词搜索.py) |
 | 80 | [螺旋矩阵](https://leetcode.cn/problems/spiral-matrix/) | 中等 | 矩阵 · 四方向模拟 / 原地标记 | [📝](notes/80-螺旋矩阵.md) | [🐍](solutions/螺旋矩阵.py) |
+| 81 | [前 K 个高频元素](https://leetcode.cn/problems/top-k-frequent-elements/) | 中等 | 数组 · 哈希表 / 堆 / 桶排序 | [📝](notes/81-前%20K%20个高频元素.md) | [🐍](solutions/前%20K%20个高频元素.py) |
 
 ## 目录结构
 
@@ -174,7 +175,8 @@ Algorithm-Notes/
 │   ├── 77-数组中的第K个最大元素.md
 │   ├── 78-搜索二维矩阵.md
 │   ├── 79-单词搜索.md
-│   └── 80-螺旋矩阵.md
+│   ├── 80-螺旋矩阵.md
+│   └── 81-前 K 个高频元素.md
 ├── solutions/           # 对应题目的 Python 实现
 │   ├── 两数之和.py
 │   ├── 最大子数组和.py
@@ -255,7 +257,8 @@ Algorithm-Notes/
 │   ├── 数组中的第K个最大元素.py
 │   ├── 搜索二维矩阵.py
 │   ├── 单词搜索.py
-│   └── 螺旋矩阵.py
+│   ├── 螺旋矩阵.py
+│   └── 前 K 个高频元素.py
 └── tests/
     └── test_solutions.py   # 全部用例，可直接运行
 ```
